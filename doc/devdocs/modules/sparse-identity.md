@@ -32,7 +32,9 @@ The package is only installed on Windows 11 (build 22000+). On Windows 10 the ex
    ```
 
    - `Executable` is relative to `WinUI3Apps`.
-   - For a Start entry, drop `AppListEntry="none"`, set a real `DisplayName`, and add the module's logos under `src/PackageIdentity/Images/<Module>/`. Subfolders are packaged as-is.
+   - For a Start entry, drop `AppListEntry="none"`, set a real `DisplayName`, and point the logos at `Images\<Module>\` (`src/PackageIdentity/Images/<Module>/`):
+     - Use plain, unqualified PNGs (no `.scale-*` or `.targetsize-*`); the package has no `resources.pri`.
+     - The shell reads these logos from the ExternalLocation, not the package. `BuildSparsePackage.ps1` copies each `Images/<Module>/` folder to `WinUI3Apps\Images\<Module>\`; harvest that folder in the module's `.wxs` (see `Hosts.wxs`).
 
 2. **Bind the exe to the identity** with two embedded manifests, as `src/modules/AdvancedPaste/AdvancedPaste/AdvancedPaste.csproj` does:
    - `MyModule.dev.manifest` (publisher `CN=PowerToys Dev, ...`) is the default `ApplicationManifest`.

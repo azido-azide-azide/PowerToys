@@ -433,6 +433,15 @@ if ($NoSign) {
 }
 
 $winUI3AppsDir = Join-Path $outDir "WinUI3Apps"
+
+# Start-tile logos resolve against the ExternalLocation, not the package, so per-module logo folders ship under WinUI3Apps\Images.
+$moduleImageDirs = Get-ChildItem -Path (Join-Path $sparseDir 'Images') -Directory -ErrorAction SilentlyContinue
+foreach ($moduleImageDir in $moduleImageDirs) {
+    $targetImageDir = Join-Path $winUI3AppsDir "Images\$($moduleImageDir.Name)"
+    New-Item -ItemType Directory -Path $targetImageDir -Force | Out-Null
+    Copy-Item -Path (Join-Path $moduleImageDir.FullName '*') -Destination $targetImageDir -Force
+}
+
 Write-BuildLog "Register sparse package:" -Level Info
 Write-BuildLog "  Add-AppxPackage -Path `"$msixPath`" -ExternalLocation `"$winUI3AppsDir`"" -Level Warning
 Write-BuildLog "(If already installed and you changed manifest only): Add-AppxPackage -Register `"$manifestPath`" -ExternalLocation `"$winUI3AppsDir`" -ForceApplicationShutdown" -Level Warning

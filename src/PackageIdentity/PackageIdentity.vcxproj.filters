@@ -21,5 +21,17 @@
     <Image Include="Images\StoreLogo.png">
       <Filter>Images</Filter>
     </Image>
+    <Image Include="Images\EnvironmentVariables\Square150x150Logo.png">
+      <Filter>Images</Filter>
+    </Image>
+    <Image Include="Images\EnvironmentVariables\Square44x44Logo.png">
+      <Filter>Images</Filter>
+    </Image>
+    <Image Include="Images\Hosts\Square150x150Logo.png">
+      <Filter>Images</Filter>
+    </Image>
+    <Image Include="Images\Hosts\Square44x44Logo.png">
+      <Filter>Images</Filter>
+    </Image>
   </ItemGroup>
 </Project>

@@ -73,8 +73,11 @@ EnvironmentVariableUILib            # Abstracted UI methods and implementations
 ## Package identity
 
 - On Windows 11, `WinUI3Apps\PowerToys.EnvironmentVariables.exe` runs with the shared sparse identity `Microsoft.PowerToys.SparseApp`, app ID `PowerToys.EnvironmentVariablesUI`. Recipe: [sparse-identity.md](sparse-identity.md).
-- No Start entry (`AppListEntry="none"`).
-- Launch is unchanged: the runner starts the exe directly, with `runas` when **Launch as administrator** is on.
+- Start entry **PowerToys Environment Variables**. Logos: `src\PackageIdentity\Images\EnvironmentVariables\`, installed to `WinUI3Apps\Images\EnvironmentVariables\`.
+- A direct launch (Start, or running the exe) goes through `ModuleDirectLaunch.TryHandOff` in `Program.cs`:
+  - module off → opens Settings at Environment Variables and exits;
+  - **Launch as administrator** on → one UAC prompt, then the editor runs elevated; declined → opens without system-variable editing.
+- Launch from PowerToys is unchanged: the runner starts the exe directly, with `runas` when **Launch as administrator** is on.
 - Elevated instances keep the identity, whether started with `runas` or from an elevated runner.
 - Embedded manifests: `EnvironmentVariables.dev.manifest` for local builds, `EnvironmentVariables.prod.manifest` when `CIBuild` is `true`.
 - Variable writes still land in the real `HKCU\Environment` and `HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Environment`.

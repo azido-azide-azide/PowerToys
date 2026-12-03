@@ -119,8 +119,11 @@ The module is loaded by the PowerToys runner from:
 ## Package identity
 
 - On Windows 11, `WinUI3Apps\PowerToys.Hosts.exe` runs with the shared sparse identity `Microsoft.PowerToys.SparseApp`, app ID `PowerToys.HostsUI`. Recipe: [sparse-identity.md](sparse-identity.md).
-- No Start entry (`AppListEntry="none"`).
-- Launch is unchanged: the runner starts the exe directly, with `runas` when **Open as administrator** is on.
+- Start entry **PowerToys Hosts File Editor**. Logos: `src\PackageIdentity\Images\Hosts\`, installed to `WinUI3Apps\Images\Hosts\`.
+- A direct launch (Start, or running the exe) goes through `ModuleDirectLaunch.TryHandOff` in `Program.cs`:
+  - module off → opens Settings at Hosts File Editor and exits;
+  - **Open as administrator** on → one UAC prompt, then the editor runs elevated; declined → opens read-only.
+- Launch from PowerToys is unchanged: the runner starts the exe directly, with `runas` when **Open as administrator** is on.
 - Elevated instances keep the identity, whether started with `runas` or from an elevated runner.
 - Embedded manifests: `Hosts.dev.manifest` for local builds, `Hosts.prod.manifest` when `CIBuild` is `true`.
 - Saves still write the real `%SystemRoot%\System32\drivers\etc\hosts`. Backups go to the configured backup path (default: that same folder).
