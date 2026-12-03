@@ -116,6 +116,15 @@ The module is loaded by the PowerToys runner from:
 | Consider loopback addresses as duplicates | `UserSettings()->LoopbackDuplicates` |
 | Encoding Setting | `UserSettings()->Encoding` |
 
+## Package identity
+
+- On Windows 11, `WinUI3Apps\PowerToys.Hosts.exe` runs with the shared sparse identity `Microsoft.PowerToys.SparseApp`, app ID `PowerToys.HostsUI`. Recipe: [sparse-identity.md](sparse-identity.md).
+- No Start entry (`AppListEntry="none"`).
+- Launch is unchanged: the runner starts the exe directly, with `runas` when **Open as administrator** is on.
+- Elevated instances keep the identity, whether started with `runas` or from an elevated runner.
+- Embedded manifests: `Hosts.dev.manifest` for local builds, `Hosts.prod.manifest` when `CIBuild` is `true`.
+- Saves still write the real `%SystemRoot%\System32\drivers\etc\hosts`. Backups go to the configured backup path (default: that same folder).
+
 ## UI Test Automation
 
 Hosts File Editor UI tests use `Microsoft.PowerToys.UITest` in
