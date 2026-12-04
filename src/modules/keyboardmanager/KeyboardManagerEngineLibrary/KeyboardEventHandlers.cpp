@@ -1070,6 +1070,23 @@ namespace KeyboardEventHandlers
                     {
                         return 0;
                     }
+
+                    // Guarantee that the modifier the user actually released does not remain
+                    // logically held down. Everything above releases modifiers as recorded in
+                    // modifierKeysInvoked (the Left/Right/Both instance captured when the
+                    // modifier went down), and this branch swallows the physical WM_KEYUP by
+                    // returning 1. When that recorded instance is not the vk being released -
+                    // or when an earlier step re-injected a key-down for it - no key-up is ever
+                    // emitted for that vk and the modifier stays down for the rest of the
+                    // session (stuck Shift/Ctrl reports: #27385, #17035). Reading the state back
+                    // after the batch above makes this a no-op for correctly handled chords.
+                    if (ii.GetVirtualKeyState(static_cast<int>(data->lParam->vkCode)))
+                    {
+                        std::vector<INPUT> stuckModifierRelease;
+                        Helpers::SetKeyEvent(stuckModifierRelease, INPUT_KEYBOARD, static_cast<WORD>(data->lParam->vkCode), KEYEVENTF_KEYUP, KeyboardManagerConstants::KEYBOARDMANAGER_SHORTCUT_FLAG);
+                        ii.SendVirtualInput(stuckModifierRelease);
+                    }
+
                     return 1;
                 }
 
